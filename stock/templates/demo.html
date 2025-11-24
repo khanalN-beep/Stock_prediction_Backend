@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>NEPSE Quick UI</title>
+  <style>
+    body{font-family:Arial; padding:20px; background:#f7f7f7;}
+    input, button{margin:5px; padding:8px;}
+    pre{background:#fff; padding:15px; border:1px solid #ddd; max-height:70vh; overflow:auto;}
+  </style>
+</head>
+<body>
+  <h2>Live Data</h2>
+  <button onclick="fetchLive()">All</button>
+  <input id="sym" placeholder="Symbol (e.g. NABIL)" style="width:120px">
+  <button onclick="fetchLiveOne()">One</button>
+
+  <h2>Historical</h2>
+  <input id="hsym" placeholder="Symbol" value="NABIL">
+  <input id="days" type="number" value="30" style="width:60px">
+  <button onclick="fetchHist()">Fetch</button>
+
+  <pre id="out">Click a button…</pre>
+
+  <script>
+    async function post(url, data){ return (await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})).json(); }
+    async function get(url){ return (await fetch(url)).json(); }
+
+    async function fetchLive(){ out('loading…'); const r=await post('/live-data/fetch_live/',{}); out(r); }
+    async function fetchLiveOne(){ const s=document.getElementById('sym').value.trim(); const r=await post('/live-data/fetch_live/',{symbol:s}); out(r); }
+    async function fetchHist(){ const s=document.getElementById('hsym').value.trim(); const d=document.getElementById('days').value; const r=await post('/historical-data/fetch_historical/',{symbol:s,days:parseInt(d)}); out(r); }
+
+    function out(obj){ document.getElementById('out').textContent = JSON.stringify(obj,null,2); }
+  </script>
+</body>
+</html>

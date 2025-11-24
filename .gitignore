@@ -1,0 +1,49 @@
+# Byte-compiled / optimized / compressed files
+__pycache__/
+*.pyc
+*.pyd
+*.pyo
+*.egg
+*.egg-info/
+.pytest_cache/
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Database files
+*.sqlite3
+*.db
+*.pid
+
+# Media and static files (generated or uploaded)
+media/
+static_collected/ # Or your STATIC_ROOT directory name
+
+# Environment variables and sensitive data
+.env
+.flaskenv
+local_settings.py # If you use a separate local settings file
+
+# IDE specific files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store # macOS specific
+
+# Django specific
+# Migrations (optional - include in production, but might be excluded during rapid dev)
+# **/migrations/
+# !**/migrations/__init__.py
+
+# Logs
+*.log
+
+# Build artifacts
+build/
+dist/
+
+# Other
+tmp/
